@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+import "SiLAFramework.proto";
+
+package sila2.de.unigoettingen.implementations.cameracontroller.v1;
+
+/* Control the camera station mounted inside the cytomat */
+service CameraController {
+  /* Start a measurement and wait for it to finish */
+  rpc RunMeasurement (sila2.de.unigoettingen.implementations.cameracontroller.v1.RunMeasurement_Parameters) returns (sila2.de.unigoettingen.implementations.cameracontroller.v1.RunMeasurement_Responses) {}
+}
+
+/* Parameters for RunMeasurement */
+message RunMeasurement_Parameters {
+  sila2.org.silastandard.String PlateId = 1;  /* The plate identifier */
+}
+
+/* Responses of RunMeasurement */
+message RunMeasurement_Responses {
+}

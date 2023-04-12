@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Feature SiLA2Version="1.0" FeatureVersion="1.0" Originator="de.unigoettingen" Category="implementations"
+         xmlns="http://www.sila-standard.org"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.sila-standard.org https://gitlab.com/SiLA2/sila_base/raw/master/schema/FeatureDefinition.xsd">
+    <Identifier>PlateHandler</Identifier>
+    <DisplayName>Plate Handler</DisplayName>
+    <Description>High-level interface to the plate handling capability of the Cytomat</Description>
+    <Command>
+        <Identifier>RegisterPlate</Identifier>
+        <DisplayName>Register Plate</DisplayName>
+        <Description>Register a plate. This will reserve a storage slot until the plate is deregistered</Description>
+        <Observable>No</Observable>
+        <Parameter>
+            <Identifier>PlateId</Identifier>
+            <DisplayName>Plate Id</DisplayName>
+            <Description>The plate identifier</Description>
+            <DataType>
+                <Basic>String</Basic>
+            </DataType>
+        </Parameter>
+        <Parameter>
+            <Identifier>Owner</Identifier>
+            <DisplayName>Owner</DisplayName>
+            <Description>The plate owner</Description>
+            <DataType>
+                <Basic>String</Basic>
+            </DataType>
+        </Parameter>
+        <DefinedExecutionErrors>
+            <Identifier>PlateAlreadyRegistered</Identifier>
+            <Identifier>NoFreeSlotsAvailable</Identifier>
+            <Identifier>InvalidPlateIdFormat</Identifier>
+        </DefinedExecutionErrors>
+    </Command>
+    <Command>
+        <Identifier>DeregisterPlate</Identifier>
+        <DisplayName>DeregisterPlate</DisplayName>
+        <Description>Deregister a plate. This will cancel the reservation so the slot can be used for another plate
+        </Description>
+        <Observable>No</Observable>
+        <Parameter>
+            <Identifier>PlateId</Identifier>
+            <DisplayName>Plate Id</DisplayName>
+            <Description>The plate identifier</Description>
+            <DataType>
+                <Basic>String</Basic>
+            </DataType>
+        </Parameter>
+        <DefinedExecutionErrors>
+            <Identifier>PlateOutside</Identifier>
+            <Identifier>NoSuchPlate</Identifier>
+        </DefinedExecutionErrors>
+    </Command>
+    <Command>
+        <Identifier>EjectPlate</Identifier>
+        <DisplayName>Eject Plate</DisplayName>
+        <Description>Eject the specified plate</Description>
+        <Observable>No</Observable>
+        <Parameter>
+            <Identifier>PlateId</Identifier>
+            <DisplayName>Plate Id</DisplayName>
+            <Description>The plate identifier</Description>
+            <DataType>
+                <Basic>String</Basic>
+            </DataType>
+        </Parameter>
+        <DefinedExecutionErrors>
+            <Identifier>NoSuchPlate</Identifier>
+            <Identifier>SlotNotOccupied</Identifier>
+            <Identifier>TransferStationOccupied</Identifier>
+        </DefinedExecutionErrors>
+    </Command>
+    <Command>
+        <Identifier>StorePlateFromTransferStation</Identifier>
+        <DisplayName>Store Plate From Transfer Station</DisplayName>
+        <Description>Take the specified plate from the transfer station and store it in the</Description>
+        <Observable>No</Observable>
+        <Parameter>
+            <Identifier>PlateId</Identifier>
+            <DisplayName>Plate Id</DisplayName>
+            <Description>The plate identifier</Description>
+            <DataType>
+                <Basic>String</Basic>
+            </DataType>
+        </Parameter>
+        <DefinedExecutionErrors>
+            <Identifier>NoSuchPlate</Identifier>
+            <Identifier>PlateNotOutside</Identifier>
+            <Identifier>TransferStationEmpty</Identifier>
+        </DefinedExecutionErrors>
+    </Command>
+    <Command>
+        <Identifier>PutPlateOnCameraStation</Identifier>
+        <DisplayName>Put Plate On Camera Station</DisplayName>
+        <Description>Put the specified plate from its storage slot on the camera station</Description>
+        <Observable>No</Observable>
+        <Parameter>
+            <Identifier>PlateId</Identifier>
+            <DisplayName>Plate Id</DisplayName>
+            <Description>The plate identifier</Description>
+            <DataType>
+                <Basic>String</Basic>
+            </DataType>
+        </Parameter>
+        <DefinedExecutionErrors>
+            <Identifier>NoSuchPlate</Identifier>
+            <Identifier>NoCameraSlotConfigured</Identifier>
+            <Identifier>PlateNotStored</Identifier>
+            <Identifier>CameraStationOccupied</Identifier>
+        </DefinedExecutionErrors>
+    </Command>
+    <Command>
+        <Identifier>StorePlateFromCameraStation</Identifier>
+        <DisplayName>Store Plate From Camera Station</DisplayName>
+        <Description>Put the specified plate from the camera station back to its storage slot</Description>
+        <Observable>No</Observable>
+        <Parameter>
+            <Identifier>PlateId</Identifier>
+            <DisplayName>Plate Id</DisplayName>
+            <Description>The plate identifier</Description>
+            <DataType>
+                <Basic>String</Basic>
+            </DataType>
+        </Parameter>
+        <DefinedExecutionErrors>
+            <Identifier>NoSuchPlate</Identifier>
+            <Identifier>PlateNotOnCameraStation</Identifier>
+            <Identifier>NoCameraSlotConfigured</Identifier>
+            <Identifier>SlotNotOccupied</Identifier>
+        </DefinedExecutionErrors>
+    </Command>
+    <DefinedExecutionError>
+        <Identifier>PlateAlreadyRegistered</Identifier>
+        <DisplayName>Plate Already Registered</DisplayName>
+        <Description>The given plate is already registered</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>NoFreeSlotsAvailable</Identifier>
+        <DisplayName>No Free Slots Available</DisplayName>
+        <Description>All slots are already reserved</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>InvalidPlateIdFormat</Identifier>
+        <DisplayName>Invalid Plate Id Format</DisplayName>
+        <Description>The given Id does not match the format criteria</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>NoSuchPlate</Identifier>
+        <DisplayName>No Such Plate</DisplayName>
+        <Description>There is no plate with the given plate Id</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>SlotNotOccupied</Identifier>
+        <DisplayName>SlotNotOccupied</DisplayName>
+        <Description>The plate is not in its slot</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>TransferStationEmpty</Identifier>
+        <DisplayName>Transfer Station Empty</DisplayName>
+        <Description>There is no plate on the transfer station</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>TransferStationOccupied</Identifier>
+        <DisplayName>Transfer Station Occpued</DisplayName>
+        <Description>There is a plate on the transfer station</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>PlateNotOutside</Identifier>
+        <DisplayName>Plate Not Outside</DisplayName>
+        <Description>The plate is not outside of the device</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>PlateNotStored</Identifier>
+        <DisplayName>Plate Not Stored</DisplayName>
+        <Description>The plate is not in its storage slot</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>NoCameraSlotConfigured</Identifier>
+        <DisplayName>No Camera Slot Configured</DisplayName>
+        <Description>No camera slot configured</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>CameraStationOccupied</Identifier>
+        <DisplayName>Camera Station Occupied</DisplayName>
+        <Description>There is a plate on the camera station</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>PlateOutside</Identifier>
+        <DisplayName>Plate Outside</DisplayName>
+        <Description>The plate is currently outside of the device</Description>
+    </DefinedExecutionError>
+    <DefinedExecutionError>
+        <Identifier>PlateNotOnCameraStation</Identifier>
+        <DisplayName>Plate Not On Camera Station</DisplayName>
+        <Description>The plate is not on the camera station</Description>
+    </DefinedExecutionError>
+</Feature>

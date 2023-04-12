@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+import "SiLAFramework.proto";
+
+package sila2.de.unigoettingen.implementations.platehandler.v1;
+
+/* High-level interface to the plate handling capability of the Cytomat */
+service PlateHandler {
+  /* Register a plate. This will reserve a storage slot until the plate is deregistered */
+  rpc RegisterPlate (sila2.de.unigoettingen.implementations.platehandler.v1.RegisterPlate_Parameters) returns (sila2.de.unigoettingen.implementations.platehandler.v1.RegisterPlate_Responses) {}
+  /* Deregister a plate. This will cancel the reservation so the slot can be used for another plate */
+  rpc DeregisterPlate (sila2.de.unigoettingen.implementations.platehandler.v1.DeregisterPlate_Parameters) returns (sila2.de.unigoettingen.implementations.platehandler.v1.DeregisterPlate_Responses) {}
+  /* Eject the specified plate */
+  rpc EjectPlate (sila2.de.unigoettingen.implementations.platehandler.v1.EjectPlate_Parameters) returns (sila2.de.unigoettingen.implementations.platehandler.v1.EjectPlate_Responses) {}
+  /* Take the specified plate from the transfer station and store it in the */
+  rpc StorePlateFromTransferStation (sila2.de.unigoettingen.implementations.platehandler.v1.StorePlateFromTransferStation_Parameters) returns (sila2.de.unigoettingen.implementations.platehandler.v1.StorePlateFromTransferStation_Responses) {}
+  /* Put the specified plate from its storage slot on the camera station */
+  rpc PutPlateOnCameraStation (sila2.de.unigoettingen.implementations.platehandler.v1.PutPlateOnCameraStation_Parameters) returns (sila2.de.unigoettingen.implementations.platehandler.v1.PutPlateOnCameraStation_Responses) {}
+  /* Put the specified plate from the camera station back to its storage slot */
+  rpc StorePlateFromCameraStation (sila2.de.unigoettingen.implementations.platehandler.v1.StorePlateFromCameraStation_Parameters) returns (sila2.de.unigoettingen.implementations.platehandler.v1.StorePlateFromCameraStation_Responses) {}
+}
+
+/* Parameters for RegisterPlate */
+message RegisterPlate_Parameters {
+  sila2.org.silastandard.String PlateId = 1;  /* The plate identifier */
+  sila2.org.silastandard.String Owner = 2;  /* The plate owner */
+}
+
+/* Responses of RegisterPlate */
+message RegisterPlate_Responses {
+}
+
+/* Parameters for DeregisterPlate */
+message DeregisterPlate_Parameters {
+  sila2.org.silastandard.String PlateId = 1;  /* The plate identifier */
+}
+
+/* Responses of DeregisterPlate */
+message DeregisterPlate_Responses {
+}
+
+/* Parameters for EjectPlate */
+message EjectPlate_Parameters {
+  sila2.org.silastandard.String PlateId = 1;  /* The plate identifier */
+}
+
+/* Responses of EjectPlate */
+message EjectPlate_Responses {
+}
+
+/* Parameters for StorePlateFromTransferStation */
+message StorePlateFromTransferStation_Parameters {
+  sila2.org.silastandard.String PlateId = 1;  /* The plate identifier */
+}
+
+/* Responses of StorePlateFromTransferStation */
+message StorePlateFromTransferStation_Responses {
+}
+
+/* Parameters for PutPlateOnCameraStation */
+message PutPlateOnCameraStation_Parameters {
+  sila2.org.silastandard.String PlateId = 1;  /* The plate identifier */
+}
+
+/* Responses of PutPlateOnCameraStation */
+message PutPlateOnCameraStation_Responses {
+}
+
+/* Parameters for StorePlateFromCameraStation */
+message StorePlateFromCameraStation_Parameters {
+  sila2.org.silastandard.String PlateId = 1;  /* The plate identifier */
+}
+
+/* Responses of StorePlateFromCameraStation */
+message StorePlateFromCameraStation_Responses {
+}

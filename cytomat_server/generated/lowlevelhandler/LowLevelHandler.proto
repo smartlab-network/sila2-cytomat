@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+import "SiLAFramework.proto";
+
+package sila2.de.unigoettingen.implementations.lowlevelhandler.v1;
+
+/* Basic plate handling commands, based on slot numbers */
+service LowLevelHandler {
+  /* Take a plate from the specified slot */
+  rpc TakePlateFromSlot (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.TakePlateFromSlot_Parameters) returns (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.TakePlateFromSlot_Responses) {}
+  /* Take a plate from the transfer station */
+  rpc TakePlateFromTransferStation (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.TakePlateFromTransferStation_Parameters) returns (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.TakePlateFromTransferStation_Responses) {}
+  /* Put a plate from the handler into a slot */
+  rpc PutPlateInSlot (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.PutPlateInSlot_Parameters) returns (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.PutPlateInSlot_Responses) {}
+  /* Put a plate from the handler onto the transfer station */
+  rpc PutPlateOnTransferStation (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.PutPlateOnTransferStation_Parameters) returns (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.PutPlateOnTransferStation_Responses) {}
+  /* Check if the specified slot is occupied */
+  rpc CheckSlotIsOccupied (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.CheckSlotIsOccupied_Parameters) returns (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.CheckSlotIsOccupied_Responses) {}
+  /* True if the transfer station is occupied */
+  rpc Get_TransferStationIsOccupied (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.Get_TransferStationIsOccupied_Parameters) returns (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.Get_TransferStationIsOccupied_Responses) {}
+  /* True if the handler is occupied */
+  rpc Get_HandlerIsOccupied (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.Get_HandlerIsOccupied_Parameters) returns (sila2.de.unigoettingen.implementations.lowlevelhandler.v1.Get_HandlerIsOccupied_Responses) {}
+}
+
+/* Parameters for TakePlateFromSlot */
+message TakePlateFromSlot_Parameters {
+  sila2.org.silastandard.Integer SlotNumber = 1;  /* The slot number to take the plate from */
+}
+
+/* Responses of TakePlateFromSlot */
+message TakePlateFromSlot_Responses {
+}
+
+/* Parameters for TakePlateFromTransferStation */
+message TakePlateFromTransferStation_Parameters {
+}
+
+/* Responses of TakePlateFromTransferStation */
+message TakePlateFromTransferStation_Responses {
+}
+
+/* Parameters for PutPlateInSlot */
+message PutPlateInSlot_Parameters {
+  sila2.org.silastandard.Integer SlotNumber = 1;  /* The slot number put the plate in */
+}
+
+/* Responses of PutPlateInSlot */
+message PutPlateInSlot_Responses {
+}
+
+/* Parameters for PutPlateOnTransferStation */
+message PutPlateOnTransferStation_Parameters {
+}
+
+/* Responses of PutPlateOnTransferStation */
+message PutPlateOnTransferStation_Responses {
+}
+
+/* Parameters for CheckSlotIsOccupied */
+message CheckSlotIsOccupied_Parameters {
+  sila2.org.silastandard.Integer SlotNumber = 1;  /* The slot number to check */
+}
+
+/* Responses of CheckSlotIsOccupied */
+message CheckSlotIsOccupied_Responses {
+  sila2.org.silastandard.Boolean SlotOccupied = 1;  /* True if the slot is occupied */
+}
+
+/* Parameters for TransferStationIsOccupied */
+message Get_TransferStationIsOccupied_Parameters {
+}
+
+/* Responses of TransferStationIsOccupied */
+message Get_TransferStationIsOccupied_Responses {
+  sila2.org.silastandard.Boolean TransferStationIsOccupied = 1;  /* True if the transfer station is occupied */
+}
+
+/* Parameters for HandlerIsOccupied */
+message Get_HandlerIsOccupied_Parameters {
+}
+
+/* Responses of HandlerIsOccupied */
+message Get_HandlerIsOccupied_Responses {
+  sila2.org.silastandard.Boolean HandlerIsOccupied = 1;  /* True if the handler is occupied */
+}
