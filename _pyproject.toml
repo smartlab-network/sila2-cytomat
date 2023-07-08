@@ -1,0 +1,28 @@
+[project]
+name = "cytomat_server"
+version = "0.0.0"
+requires-python = ">=3.7"
+
+dependencies = [
+    "grpcio==1.53",
+    "grpcio-tools==1.53",
+    "mysql-connector-python==8.0.29",
+    "sila2==0.10.2",
+    "typer",
+    "open-cytomat @ git+ssh://git@gitlab.gwdg.de/umg-pharma-lab-automation/cytomat-python.git",
+    "cryptography",
+    "pyyaml"
+]
+
+[build-system]
+requires = ["setuptools>=0.61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["cytomat_server*"]
+
+[tool.setuptools.package-data]
+"cytomat_server.generated" = [
+    "*/*.sila.xml",
+    "*/*.proto",
+]

@@ -22,10 +22,10 @@ class Server(SilaServer):
     def __init__(self, config, cytomat: Cytomat, server_uuid: Optional[UUID] = None):
         super().__init__(
             server_name="Cytomat SiLA2 Server",
-            server_type="tbd",
+            server_type="Cytomat",
             server_version="0.1",
             server_description="A SiLA2 Server for controlling a Cytomat",
-            server_vendor_url="tbd",
+            server_vendor_url="https://gitlab.gwdg.de/umg-pharma-lab-automation/cytomat-python",
             server_uuid=server_uuid,
         )
         self.config = config
