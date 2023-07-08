@@ -48,7 +48,7 @@ class LowLevelHandlerImpl(LowLevelHandlerBase):
 
         for i, action in enumerate(actions):
             logging.debug(f'wait_until_not_busy (step={i})')
-            self.handler.wait_until_not_busy()
+            self.handler.wait_until_not_busy(2.0)
             logging.debug(f'execute action (step={i})')
             action()
 
@@ -76,7 +76,7 @@ class LowLevelHandlerImpl(LowLevelHandlerBase):
 
         for i, action in enumerate(actions):
             logging.debug(f'wait_until_not_busy (step={i})')
-            self.handler.wait_until_not_busy()
+            self.handler.wait_until_not_busy(2.0)
             logging.debug(f'execute action (step={i})')
             action()
 
@@ -94,7 +94,7 @@ class LowLevelHandlerImpl(LowLevelHandlerBase):
 
         for i, action in enumerate(actions):
             logging.debug(f'wait_until_not_busy (step={i})')
-            self.handler.wait_until_not_busy()
+            self.handler.wait_until_not_busy(2.0)
             logging.debug(f'execute action (step={i})')
             action()
 
@@ -119,7 +119,7 @@ class LowLevelHandlerImpl(LowLevelHandlerBase):
 
         for i, action in enumerate(actions):
             logging.debug(f'wait_until_not_busy (step={i})')
-            self.handler.wait_until_not_busy()
+            self.handler.wait_until_not_busy(2.0)
             logging.debug(f'execute action (step={i})')
             action()
 

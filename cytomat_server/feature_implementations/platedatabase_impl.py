@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 class PlateDatabaseImpl(PlateDatabaseBase):
     def __init__(self, parent_server: Server) -> None:
         super().__init__(parent_server=parent_server)
-        self.handler = parent_server.handler
+        self.handler = parent_server.cytomat
 
     def get_Plates(self, *, metadata: MetadataDict) -> List[Any]:
         raise NotImplementedError

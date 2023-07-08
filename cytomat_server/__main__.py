@@ -5,7 +5,6 @@ from typing import Optional
 from uuid import UUID
 
 import typer
-from sila2.framework.utils import running_in_docker
 from typer import BadParameter, Option, Argument
 
 from .server import Server
@@ -13,82 +12,68 @@ from cytomat import Cytomat
 from serial import SerialException
 import yaml
 from pathlib import Path
+from cerberus import Validator
+import sys
 
 logger = logging.getLogger(__name__)
 
+config_schema = {
+    'port': {
+        'type': 'integer',
+        'required': True
+        },
+    'uuid': {
+        'type': 'string',
+        'required': True
+        },
+    'discovery': {
+        'type': 'boolean',
+        'required': True
+        },
+    'certificate': {
+        'type': 'string',
+        'required': True
+        },
+    'pkey': {
+        'type': 'string',
+        'required': True
+        }
+    }
 
-def main(
-    ip_address: str = Option(
-        "0.0.0.0" if running_in_docker() else "127.0.0.1", "-a", "--ip-address", help="The IP address"
-    ),
-    port: int = Option(50052, "-p", "--port", help="The port"),
-    server_uuid: Optional[str] = Option(
-        None, "--server-uuid", help="The server UUID [default: generate]", show_default=False
-    ),
-    disable_discovery: bool = Option(False, "--disable-discovery", help="Disable SiLA Server Discovery"),
-    insecure: bool = Option(False, "--insecure", help="Start without encryption"),
-    private_key_file: Optional[str] = Option(
-        None, "-k", "--private-key-file", help="Private key file (e.g. 'server-key.pem')"
-    ),
-    cert_file: Optional[str] = Option(None, "-c", "--cert-file", help="Certificate file (e.g. 'server-cert.pem')"),
-    ca_file_for_discovery: Optional[str] = Option(
-        None,
-        "--ca-file-for-discovery",
-        help="Certificate Authority file for distribution via the SiLA Server Discovery (e.g. 'server-ca.pem')",
-    ),
-    ca_export_file: Optional[str] = Option(
-        None, help="When using a self-signed certificate, write the generated CA to this file"
-    ),
-    quiet: bool = Option(False, "--quiet", help="Only log errors"),
-    verbose: bool = Option(False, "--verbose", help="Enable verbose logging"),
-    debug: bool = Option(False, "--debug", help="Enable debug logging"),
-    config: Path = Option(..., help="Configuration file")
-):
-    # validate parameters
-    if (insecure or ca_export_file is not None) and (cert_file is not None or private_key_file is not None):
-        raise BadParameter("Cannot use --insecure or --ca-export-file with --private-key-file or --cert-file")
-    if (cert_file is None and private_key_file is not None) or (private_key_file is None and cert_file is not None):
-        raise BadParameter("Either provide both --private-key-file and --cert-file, or none of them")
-    if insecure and ca_export_file is not None:
-        raise BadParameter("Cannot use --export-ca-file with --insecure")
+def main (config_path: str = Argument(..., help="Configuration file (e.g., 'server.yaml')"),
+          quiet: bool = Option(False, "--quiet", help="Only log errors"),
+          verbose: bool = Option(False, "--verbose", help="Enable verbose logging"),
+          debug: bool = Option(False, "--debug", help="Enable debug logging")):
 
-    # prepare server parameters
-    cert = open(cert_file, "rb").read() if cert_file is not None else None
-    private_key = open(private_key_file, "rb").read() if private_key_file is not None else None
-    ca_for_discovery = open(ca_file_for_discovery, "rb").read() if ca_file_for_discovery is not None else None
-    parsed_server_uuid = UUID(server_uuid) if server_uuid is not None else None
-
-    # logging setup
     initialize_logging(quiet=quiet, verbose=verbose, debug=debug)
 
-    cfg = yaml.load(config.read_text(), Loader=yaml.Loader)
-
+    cfg = None
     try:
-        cytomat = Cytomat(cfg["comport"])
-    except SerialException:
-        logging.error(f'Could not connect to cytomat via: {cfg["comport"]}')
-        return
-    else:
-        logging.info(f'Cytomat connection established via: {cfg["comport"]}')
+        with open(config_path) as f:
+            v = Validator(config_schema)
+            cfg = yaml.load(f, Loader=yaml.Loader)
+            if not v.validate(cfg):
+                logging.error(v.errors)
+                raise SystemExit("Could not validate config file")
+    except Exception as e:
+        print(e)
+        logging.error("Could not load config file")
 
-    # run server
-    server = Server(server_uuid=parsed_server_uuid, cytomat=cytomat, config=cfg)
+
+    uuid = UUID(cfg['uuid'])
+    server = Server(server_uuid=uuid, config=cfg, cytomat=None)
     try:
-        if insecure:
-            server.start_insecure(ip_address, port, enable_discovery=not disable_discovery)
-        else:
-            server.start(
-                ip_address,
-                port,
-                cert_chain=cert,
-                private_key=private_key,
-                enable_discovery=not disable_discovery,
-                ca_for_discovery=ca_for_discovery,
-            )
-            if ca_export_file is not None:
-                with open(ca_export_file, "wb") as fp:
-                    fp.write(server.generated_ca)
-                logger.info(f"Wrote generated CA to '{ca_export_file}'")
+        cert = None
+        with open(cfg['certificate'], "rb") as f:
+            cert = f.read()
+
+        pkey = None
+        with open(cfg['pkey'], 'rb') as f:
+            pkey = f.read()
+
+        server.start('127.0.0.1',cfg['port'], cert_chain=cert, private_key=pkey,
+                     enable_discovery=cfg['discovery'],
+                     ca_for_discovery=None)
         logger.info("Server startup complete")
 
         signal.signal(signal.SIGTERM, lambda *args: server.stop())
@@ -100,8 +85,7 @@ def main(
     finally:
         if server.running:
             server.stop()
-        logger.info("Server shutdown complete")
-
+            logger.info("Server shutdown complete")
 
 def initialize_logging(*, quiet: bool = False, verbose: bool = False, debug: bool = False):
     if sum((quiet, verbose, debug)) > 1:
