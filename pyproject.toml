@@ -1,28 +1,21 @@
-[project]
-name = "cytomat_server"
-version = "0.0.0"
-requires-python = ">=3.7"
+[tool.poetry]
+name = "sila2-cytomat"
+version = "0.1.0"
+description = ""
+authors = ["rsoeldner <r.soeldner@gmail.com>"]
+readme = "README.md"
+packages = [{include = "cytomat_server"}]
 
-dependencies = [
-    "grpcio==1.53",
-    "grpcio-tools==1.53",
-    "mysql-connector-python==8.0.29",
-    "sila2==0.10.2",
-    "typer",
-    "open-cytomat @ git+ssh://git@gitlab.gwdg.de/umg-pharma-lab-automation/cytomat-python.git",
-    "cryptography",
-    "pyyaml"
-]
+[tool.poetry.dependencies]
+python = "^3.10"
+typer = "^0.9.0"
+sila2 = "^0.10.4"
+cryptography = "^41.0.1"
+
 
 [build-system]
-requires = ["setuptools>=0.61.0"]
-build-backend = "setuptools.build_meta"
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
 
-[tool.setuptools.packages.find]
-include = ["cytomat_server*"]
-
-[tool.setuptools.package-data]
-"cytomat_server.generated" = [
-    "*/*.sila.xml",
-    "*/*.proto",
-]
+[tool.poetry.scripts]
+server = 'cytomat_server.main:run'
