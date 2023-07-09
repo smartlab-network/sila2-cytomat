@@ -9,3 +9,15 @@ class GetPlateActions_Responses(NamedTuple):
     """
     The plate actions
     """
+
+class GetPlates_Responses(NamedTuple):
+    PlateId: str
+    Owner: str
+    Location: str
+    StorateSlotNumber: int
+
+class GetSlots_Responses(NamedTuple):
+    SlotNumber: int
+    Role: str
+    Occupied: bool
+    PlateId: str

@@ -129,9 +129,9 @@ class LowLevelHandlerImpl(LowLevelHandlerBase):
     def CheckSlotIsOccupied(self, SlotNumber: int, *, metadata: MetadataDict) -> CheckSlotIsOccupied_Responses:
         logging.info(f'CheckSlotOccupied {SlotNumber}')
         try:
-            self.TakePlateFromSlot(SlotNumber)
+            self.TakePlateFromSlot(SlotNumber, metadata=metadata)
         except SlotEmpty:
             return CheckSlotIsOccupied_Responses(False)
 
-        self.PutPlateInSlot(SlotNumber)
+        self.PutPlateInSlot(SlotNumber, metadata=metadata)
         return CheckSlotIsOccupied_Responses(True)

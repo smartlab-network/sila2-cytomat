@@ -13,7 +13,11 @@ from ..generated.platehandler import (
     RegisterPlate_Responses,
     StorePlateFromCameraStation_Responses,
     StorePlateFromTransferStation_Responses,
+    NoFreeSlotsAvailable,
+    NoSuchPlate
 )
+
+import logging
 
 if TYPE_CHECKING:
     from ..server import Server
@@ -27,38 +31,73 @@ class PlateHandlerImpl(PlateHandlerBase):
         self.conf = parent_server.config
 
     def RegisterPlate(self, PlateId: str, Owner: str, *, metadata: MetadataDict) -> RegisterPlate_Responses:
-        # with closing(mysql.connector.connect(**self.conf["database"])) as conn:
-        #     with closing(conn.cursor()) as cur:
-        #         stmt = """select registerPlate(%s,%s)"""
-        #         cur.execute(stmt, (PlateId, conf["cytomat_id"]))
-        #         result = cur.fetchone()
-        #         print(result)
+        try:
+            with mysql.connector.connect(**self.conf['db']) as conn:
+                with conn.cursor() as cur:
+                    stmt = """select registerPlate(%s,%s)"""
+                    cur.execute(stmt, ("PID", "test-sw"))
+                    result = cur.fetchone()
+                    print(result)
+        except mysql.connector.errors.DatabaseError as e:
+            if e.errno == 1644 and e.sqlstate == 45000:
+                raise NoFreeSlotsAvailable();
 
         # reserved = registered
         # occupied = besetzt
-        raise NotImplementedError  # TODO
+
+        #raise PlateAlreadyRegistered
+        #raise NoFreeSlotsAvailable
+        #raise InvalidPlateIfFormat
+        return RegisterPlate_Responses()
 
     def DeregisterPlate(self, PlateId: str, *, metadata: MetadataDict) -> DeregisterPlate_Responses:
-        raise NotImplementedError  # TODO
+
+        # raise PlateOutside()
+        # raise NoSuchPlate()
+        return DeregisterPlate_Responses()
 
     def EjectPlate(self, PlateId: str, *, metadata: MetadataDict) -> EjectPlate_Responses:
+        plate_id = None
+        with mysql.connector.connect(**self.conf['db']) as conn:
+            with conn.cursor() as cur:
+                stmt = """select getStorageSlot(%s)"""
+                cur.execute(stmt, (PlateId,))
+                plate_id = cur.fetchone()
+        if plate_id == None:
+          raise NoSuchPlate()
+
+
         # slot id fuer plate id
         # move_plate_from_slot_to_transfer_station
-        raise NotImplementedError  # TODO
+        # raise NoSuchPlate()
+        # raise SlotNOtOccupied()
+        # raise TransferStationoccupied()
+        return EjectPlate_Responses()
 
     def StorePlateFromTransferStation(
         self, PlateId: str, *, metadata: MetadataDict
     ) -> StorePlateFromTransferStation_Responses:
         # register db from slot
         # move_plate_from_transfer_station_to_slot
-        raise NotImplementedError  # TODO
+        # raise NoSuchPlate()
+        # raise PlateNotOutside()
+        # raise TransferStationEmpty()
+        return StorePlateFromTransferStation_Responses()
 
     def PutPlateOnCameraStation(self, PlateId: str, *, metadata: MetadataDict) -> PutPlateOnCameraStation_Responses:
         # plate slot id
         # place on slot 5
-        raise NotImplementedError  # TODO
+        # raise NoSuchPlate()
+        # raise NoCamreaSlotConfigured()
+        # raise PlateNotStored()
+        # raise CemeraStationOccupied()
+        return PutPlateOnCameraStation_Responses()
 
     def StorePlateFromCameraStation(
         self, PlateId: str, *, metadata: MetadataDict
     ) -> StorePlateFromCameraStation_Responses:
-        raise NotImplementedError  # TODO
+        # raise NoSuchPlate()
+        #raise PlateNotOnCameraStation()
+        #raise NoCameraSlotConfigured()
+        # raide SlotNotOccupied()
+        return StorePlateFromCameraStation_Responses()

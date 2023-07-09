@@ -3,7 +3,7 @@ from .platedatabase_base import PlateDatabaseBase
 from .platedatabase_client import PlateDatabaseClient
 from .platedatabase_errors import NoSuchPlate
 from .platedatabase_feature import PlateDatabaseFeature
-from .platedatabase_types import GetPlateActions_Responses
+from .platedatabase_types import (GetPlateActions_Responses, GetPlates_Responses, GetSlots_Responses)
 
 __all__ = [
     "PlateDatabaseBase",
@@ -11,4 +11,6 @@ __all__ = [
     "PlateDatabaseClient",
     "GetPlateActions_Responses",
     "NoSuchPlate",
+    "GetPlates_Responses",
+    "GetSlots_Responses"
 ]

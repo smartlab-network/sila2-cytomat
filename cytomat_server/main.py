@@ -18,6 +18,7 @@ import sys
 logger = logging.getLogger(__name__)
 
 config_schema = {
+    'device': {'type': 'string', 'required': True},
     'port': {
         'type': 'integer',
         'required': True
@@ -41,6 +42,17 @@ config_schema = {
     'comport': {
         'type': 'string',
         'required': True
+        },
+    'db': {
+        'type': 'dict',
+        'required': True,
+        'schema': {
+            'database': {'type': 'string', 'required': True},
+            'host':  {'type': 'string', 'required': True},
+            'user':  {'type': 'string', 'required': True},
+            'password':  {'type': 'string', 'required': True},
+            'port':  {'type': 'integer', 'required': True}
+            }
         }
     }
 
@@ -67,12 +79,12 @@ def main (config_path: str = Argument(..., help="Configuration file (e.g., 'serv
 
     uuid = UUID(cfg['uuid'])
     cytomat = None
-    try:
-        cytomat = Cytomat(cfg['comport'])
-    except Exception as e:
-        print(e)
-        logging.error("Could not connect to cytomat")
-        sys.exit(-1)
+    # try:
+    #     cytomat = Cytomat(cfg['comport'])
+    # except Exception as e:
+    #     print(e)
+    #     logging.error("Could not connect to cytomat")
+    #     sys.exit(-1)
 
     server = Server(server_uuid=uuid, config=cfg, cytomat=None)
     try:
