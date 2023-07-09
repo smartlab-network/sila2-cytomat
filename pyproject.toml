@@ -11,9 +11,11 @@ python = "^3.10"
 typer = "^0.9.0"
 sila2 = "^0.10.4"
 cryptography = "^41.0.1"
-mysql-connector-python = "^8.0.33"
+mysql-connector-python = "8.0.29"
 open-cytomat = {git = "https://git@gitlab.gwdg.de/umg-pharma-lab-automation/cytomat-python.git"}
 cerberus = "^1.3.4"
+grpcio = "1.53"
+grpcio-tools = "1.53"
 
 [tool.poetry.group.dev.dependencies]
 mypy = "^1.4.1"
