@@ -16,6 +16,7 @@ open-cytomat = {git = "https://git@gitlab.gwdg.de/umg-pharma-lab-automation/cyto
 cerberus = "^1.3.4"
 grpcio = "1.53"
 grpcio-tools = "1.53"
+pyyaml = "^6.0"
 
 [tool.poetry.group.dev.dependencies]
 mypy = "^1.4.1"
