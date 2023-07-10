@@ -79,12 +79,12 @@ def main (config_path: str = Argument(..., help="Configuration file (e.g., 'serv
 
     uuid = UUID(cfg['uuid'])
     cytomat = None
-    # try:
-    #     cytomat = Cytomat(cfg['comport'])
-    # except Exception as e:
-    #     print(e)
-    #     logging.error("Could not connect to cytomat")
-    #     sys.exit(-1)
+    try:
+        cytomat = Cytomat(cfg['comport'])
+    except Exception as e:
+        print(e)
+        logging.error("Could not connect to cytomat")
+        sys.exit(-1)
 
     server = Server(server_uuid=uuid, config=cfg, cytomat=None)
     try:
