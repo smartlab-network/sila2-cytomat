@@ -1,7 +1,7 @@
 import mysql.connector
 
 
-cfg = {
+cfg_remote = {
     'database': "contractiondb2",
     'host': "mysql-unigoe.gwdg.de",
     'user' : "labhub",
@@ -9,9 +9,36 @@ cfg = {
     'port': 3307
     }
 
+cfg_mariaDb = {
+    'database': "smartlab_db",
+    'host': "maxscale.mysql.gwdg.de",
+    'user' : "labhub",
+    'password': "Q50i59Izs",
+    'port': 3307
+    }
+
+
+cfg_local = {
+    'database': "smartlabdb",
+    'host'    : "localhost",
+    'user'    : "labhub",
+    'password': "pharma20!9",
+    'port'    : 3306
+    }
+
+
+cfg_pipe = {
+    'database': "smartlabdb",
+    'host'    : "mysql-unigoe.gwdg.de",
+    'user'    : "labhub",
+    'password': "Q50i59Izs",
+    'port'    : 3307
+    }
+
+
 def registerPlate():
     try:
-        with mysql.connector.connect(**cfg) as conn:
+        with mysql.connector.connect(**cfg_mariaDb) as conn:
             with conn.cursor() as cur:
                 stmt = """select registerPlate(%s,%s)"""
                 cur.execute(stmt, ("PID", "test-sw"))
