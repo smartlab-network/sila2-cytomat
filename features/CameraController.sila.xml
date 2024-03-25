@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Feature SiLA2Version="1.0" FeatureVersion="1.0" Originator="de.unigoettingen" Category="implementations"
+         xmlns="http://www.sila-standard.org"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.sila-standard.org https://gitlab.com/SiLA2/sila_base/raw/master/schema/FeatureDefinition.xsd">
+    <Identifier>CameraController</Identifier>
+    <DisplayName>Camera Controller</DisplayName>
+    <Description>Control the camera station mounted inside the cytomat</Description>
+    <Command>
+        <Identifier>RunMeasurement</Identifier>
+        <DisplayName>Run Measurement</DisplayName>
+        <Description>Start a measurement and wait for it to finish</Description>
+        <Observable>No</Observable>
+        <Parameter>
+            <Identifier>PlateId</Identifier>
+            <DisplayName>Plate Id</DisplayName>
+            <Description>The plate identifier</Description>
+            <DataType>
+                <Basic>String</Basic>
+            </DataType>
+        </Parameter>
+    </Command>
+</Feature>

@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+import "SiLAFramework.proto";
+
+package sila2.de.unigoettingen.implementations.platedatabase.v1;
+
+/* View of the plate database */
+service PlateDatabase {
+  /* Get the action history of the specified plate */
+  rpc GetPlateActions (sila2.de.unigoettingen.implementations.platedatabase.v1.GetPlateActions_Parameters) returns (sila2.de.unigoettingen.implementations.platedatabase.v1.GetPlateActions_Responses) {}
+  /* List of all known plates */
+  rpc Get_Plates (sila2.de.unigoettingen.implementations.platedatabase.v1.Get_Plates_Parameters) returns (sila2.de.unigoettingen.implementations.platedatabase.v1.Get_Plates_Responses) {}
+  /* The slots */
+  rpc Get_Slots (sila2.de.unigoettingen.implementations.platedatabase.v1.Get_Slots_Parameters) returns (sila2.de.unigoettingen.implementations.platedatabase.v1.Get_Slots_Responses) {}
+}
+
+/* Parameters for GetPlateActions */
+message GetPlateActions_Parameters {
+  sila2.org.silastandard.String PlateId = 1;  /* The plate identifier */
+}
+
+/* Responses of GetPlateActions */
+message GetPlateActions_Responses {
+  message Actions_Struct {
+    sila2.org.silastandard.String Timestamp = 1;  /* The action timestamp (yyyy-MM-dd-hh-mm-ss) */
+    sila2.org.silastandard.String Action = 2;  /* The action description */
+  }
+  repeated sila2.de.unigoettingen.implementations.platedatabase.v1.GetPlateActions_Responses.Actions_Struct Actions = 1;  /* The plate actions */
+}
+
+/* Parameters for Plates */
+message Get_Plates_Parameters {
+}
+
+/* Responses of Plates */
+message Get_Plates_Responses {
+  message Plates_Struct {
+    sila2.org.silastandard.String PlateId = 1;  /* The plate identifier */
+    sila2.org.silastandard.String Owner = 2;  /* The plate owner */
+    sila2.org.silastandard.String Location = 3;  /* The plate location (Outside, Storage, Camera, Handler) */
+    sila2.org.silastandard.Integer StorageSlotNumber = 4;  /* The assigned storage slot number, or -1. Serves as foreign key for the Slot table. */
+  }
+  repeated sila2.de.unigoettingen.implementations.platedatabase.v1.Get_Plates_Responses.Plates_Struct Plates = 1;  /* List of all known plates */
+}
+
+/* Parameters for Slots */
+message Get_Slots_Parameters {
+}
+
+/* Responses of Slots */
+message Get_Slots_Responses {
+  message Slots_Struct {
+    sila2.org.silastandard.Integer SlotNumber = 1;  /* The internal slot number */
+    sila2.org.silastandard.String Role = 2;  /* The slot role (Storage, Camera) */
+    sila2.org.silastandard.Boolean Occupied = 3;  /* True if a plate is located at this slot */
+    sila2.org.silastandard.String PlateId = 4;  /* The Id of the plate located at this slot (or empty) */
+  }
+  repeated sila2.de.unigoettingen.implementations.platedatabase.v1.Get_Slots_Responses.Slots_Struct Slots = 1;  /* The slots */
+}

@@ -1,0 +1,9 @@
+device: "cytomat01"
+port: 5000
+uuid: "3cc40b58-5d0a-4ed9-b5d8-78e5cf375b41"
+discovery: True
+certificate: "server-cert.pem"
+pkey: "server-key.pem"
+comport: "COM12"
+database: "slot.db"
+storage_slots: 20

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Feature SiLA2Version="1.0" FeatureVersion="1.0" Originator="de.unigoettingen" Category="implementations"
+         xmlns="http://www.sila-standard.org"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.sila-standard.org https://gitlab.com/SiLA2/sila_base/raw/master/schema/FeatureDefinition.xsd">
+    <Identifier>PlateDatabase</Identifier>
+    <DisplayName>Plate Database</DisplayName>
+    <Description>View of the plate database</Description>
+    <Property>
+        <Identifier>Plates</Identifier>
+        <DisplayName>Plates</DisplayName>
+        <Description>List of all known plates</Description>
+        <Observable>No</Observable>
+        <DataType>
+            <List>
+                <DataType>
+                    <Structure>
+                        <Element>
+                            <Identifier>PlateId</Identifier>
+                            <DisplayName>Plate Id</DisplayName>
+                            <Description>The plate identifier</Description>
+                            <DataType>
+                                <Basic>String</Basic>
+                            </DataType>
+                        </Element>
+                        <Element>
+                            <Identifier>Owner</Identifier>
+                            <DisplayName>Owner</DisplayName>
+                            <Description>The plate owner</Description>
+                            <DataType>
+                                <Basic>String</Basic>
+                            </DataType>
+                        </Element>
+                        <Element>
+                            <Identifier>Location</Identifier>
+                            <DisplayName>Location</DisplayName>
+                            <Description>The plate location (Outside, Storage, Camera, Handler)</Description>
+                            <DataType>
+                                <Constrained>
+                                    <DataType>
+                                        <Basic>String</Basic>
+                                    </DataType>
+                                    <Constraints>
+                                        <Set>
+                                            <Value>Storage</Value>
+                                            <Value>Camera</Value>
+                                            <Value>Outside</Value>
+                                            <Value>Handler</Value>
+                                        </Set>
+                                    </Constraints>
+                                </Constrained>
+                            </DataType>
+                        </Element>
+                        <Element>
+                            <Identifier>StorageSlotNumber</Identifier>
+                            <DisplayName>Storage Slot Number</DisplayName>
+                            <Description>The assigned storage slot number, or -1. Serves as foreign key for the Slot
+                                table.
+                            </Description>
+                            <DataType>
+                                <Basic>Integer</Basic>
+                            </DataType>
+                        </Element>
+                    </Structure>
+                </DataType>
+            </List>
+        </DataType>
+    </Property>
+    <Property>
+        <Identifier>Slots</Identifier>
+        <DisplayName>Slots</DisplayName>
+        <Description>The slots</Description>
+        <Observable>No</Observable>
+        <DataType>
+            <List>
+                <DataType>
+                    <Structure>
+                        <Element>
+                            <Identifier>SlotNumber</Identifier>
+                            <DisplayName>Slot Number</DisplayName>
+                            <Description>The internal slot number</Description>
+                            <DataType>
+                                <Basic>Integer</Basic>
+                            </DataType>
+                        </Element>
+                        <Element>
+                            <Identifier>Role</Identifier>
+                            <DisplayName>Role</DisplayName>
+                            <Description>The slot role (Storage, Camera)</Description>
+                            <DataType>
+                                <Constrained>
+                                    <DataType>
+                                        <Basic>String</Basic>
+                                    </DataType>
+                                    <Constraints>
+                                        <Set>
+                                            <Value>Storage</Value>
+                                            <Value>Camera</Value>
+                                        </Set>
+                                    </Constraints>
+                                </Constrained>
+                            </DataType>
+                        </Element>
+                        <Element>
+                            <Identifier>Occupied</Identifier>
+                            <DisplayName>Occupied</DisplayName>
+                            <Description>True if a plate is located at this slot</Description>
+                            <DataType>
+                                <Basic>Boolean</Basic>
+                            </DataType>
+                        </Element>
+                        <Element>
+                            <Identifier>PlateId</Identifier>
+                            <DisplayName>Plate Id</DisplayName>
+                            <Description>The Id of the plate located at this slot (or empty)</Description>
+                            <DataType>
+                                <Basic>String</Basic>
+                            </DataType>
+                        </Element>
+                    </Structure>
+                </DataType>
+            </List>
+        </DataType>
+    </Property>
+    <Command>
+        <Identifier>GetPlateActions</Identifier>
+        <DisplayName>Get Plate Actions</DisplayName>
+        <Description>Get the action history of the specified plate</Description>
+        <Observable>No</Observable>
+        <Parameter>
+            <Identifier>PlateId</Identifier>
+            <DisplayName>Plate Id</DisplayName>
+            <Description>The plate identifier</Description>
+            <DataType>
+                <Basic>String</Basic>
+            </DataType>
+        </Parameter>
+        <Response>
+            <Identifier>Actions</Identifier>
+            <DisplayName>Actions</DisplayName>
+            <Description>The plate actions</Description>
+            <DataType>
+                <List>
+                    <DataType>
+                        <Structure>
+                            <Element>
+                                <Identifier>Timestamp</Identifier>
+                                <DisplayName>Timestamp</DisplayName>
+                                <Description>The action timestamp (yyyy-MM-dd-hh-mm-ss)</Description>
+                                <DataType>
+                                    <Constrained>
+                                        <DataType>
+                                            <Basic>String</Basic>
+                                        </DataType>
+                                        <Constraints>
+                                            <Pattern>[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{2}</Pattern>
+                                        </Constraints>
+                                    </Constrained>
+                                </DataType>
+                            </Element>
+                            <Element>
+                                <Identifier>Action</Identifier>
+                                <DisplayName>Action</DisplayName>
+                                <Description>The action description</Description>
+                                <DataType>
+                                    <Basic>String</Basic>
+                                </DataType>
+                            </Element>
+                        </Structure>
+                    </DataType>
+                </List>
+            </DataType>
+        </Response>
+        <DefinedExecutionErrors>
+            <Identifier>NoSuchPlate</Identifier>
+        </DefinedExecutionErrors>
+    </Command>
+    <DefinedExecutionError>
+        <Identifier>NoSuchPlate</Identifier>
+        <DisplayName>No Such Plate</DisplayName>
+        <Description>There is no plate with the given Id</Description>
+    </DefinedExecutionError>
+</Feature>

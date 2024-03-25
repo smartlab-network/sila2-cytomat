@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package sila2.ch.unitelabs.core.initializationcontroller.v1;
+
+/* Sets the instrument to be ready to use, resets any state for example state changes caused by human intervention. */
+service InitializationController {
+  /* Initialize */
+  rpc Initialize (sila2.ch.unitelabs.core.initializationcontroller.v1.Initialize_Parameters) returns (sila2.ch.unitelabs.core.initializationcontroller.v1.Initialize_Responses) {}
+}
+
+/* Parameters for Initialize */
+message Initialize_Parameters {
+}
+
+/* Responses of Initialize */
+message Initialize_Responses {
+}

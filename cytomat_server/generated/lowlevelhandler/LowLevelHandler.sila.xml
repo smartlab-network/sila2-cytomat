@@ -1,0 +1,147 @@
+<Feature xmlns="http://www.sila-standard.org" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Category="implementations" FeatureVersion="1.0" Originator="de.unigoettingen" SiLA2Version="1.0" xsi:schemaLocation="http://www.sila-standard.org https://gitlab.com/SiLA2/sila_base/raw/master/schema/FeatureDefinition.xsd">
+  <Identifier>LowLevelHandler</Identifier>
+  <DisplayName>Low-Level Handler</DisplayName>
+  <Description>Basic plate handling commands, based on slot numbers</Description>
+  <Command>
+    <Identifier>TakePlateFromSlot</Identifier>
+    <DisplayName>Take Plate From Slot</DisplayName>
+    <Description>Take a plate from the specified slot</Description>
+    <Observable>No</Observable>
+    <Parameter>
+      <Identifier>SlotNumber</Identifier>
+      <DisplayName>Slot Number</DisplayName>
+      <Description>The slot number to take the plate from</Description>
+      <DataType>
+        <Basic>Integer</Basic>
+      </DataType>
+    </Parameter>
+    <DefinedExecutionErrors>
+      <Identifier>InvalidSlotNumber</Identifier>
+      <Identifier>HandlerOccupied</Identifier>
+      <Identifier>SlotEmpty</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Command>
+    <Identifier>TakePlateFromTransferStation</Identifier>
+    <DisplayName>Take Plate From Transfer Station</DisplayName>
+    <Description>Take a plate from the transfer station</Description>
+    <Observable>No</Observable>
+    <DefinedExecutionErrors>
+      <Identifier>HandlerOccupied</Identifier>
+      <Identifier>TransferStationEmpty</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Command>
+    <Identifier>PutPlateInSlot</Identifier>
+    <DisplayName>Put Plate In Slot</DisplayName>
+    <Description>Put a plate from the handler into a slot</Description>
+    <Observable>No</Observable>
+    <Parameter>
+      <Identifier>SlotNumber</Identifier>
+      <DisplayName>Slot Number</DisplayName>
+      <Description>The slot number put the plate in</Description>
+      <DataType>
+        <Basic>Integer</Basic>
+      </DataType>
+    </Parameter>
+    <DefinedExecutionErrors>
+      <Identifier>InvalidSlotNumber</Identifier>
+      <Identifier>HandlerNotOccupied</Identifier>
+      <Identifier>SlotOccupied</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Command>
+    <Identifier>PutPlateOnTransferStation</Identifier>
+    <DisplayName>Put Plate On Transfer Station</DisplayName>
+    <Description>Put a plate from the handler onto the transfer station</Description>
+    <Observable>No</Observable>
+    <DefinedExecutionErrors>
+      <Identifier>HandlerNotOccupied</Identifier>
+      <Identifier>TransferStationOccupied</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Command>
+    <Identifier>CheckSlotIsOccupied</Identifier>
+    <DisplayName>Check Slot Is Occupied</DisplayName>
+    <Description>Check if the specified slot is occupied</Description>
+    <Observable>No</Observable>
+    <Parameter>
+      <Identifier>SlotNumber</Identifier>
+      <DisplayName>Slot Number</DisplayName>
+      <Description>The slot number to check</Description>
+      <DataType>
+        <Basic>Integer</Basic>
+      </DataType>
+    </Parameter>
+    <Response>
+      <Identifier>SlotOccupied</Identifier>
+      <DisplayName>Slot Occupied</DisplayName>
+      <Description>True if the slot is occupied</Description>
+      <DataType>
+        <Basic>Boolean</Basic>
+      </DataType>
+    </Response>
+    <DefinedExecutionErrors>
+      <Identifier>InvalidSlotNumber</Identifier>
+      <Identifier>HandlerOccupied</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Property>
+    <Identifier>TransferStationIsOccupied</Identifier>
+    <DisplayName>Transfer Station Is Occupied</DisplayName>
+    <Description>True if the transfer station is occupied</Description>
+    <Observable>No</Observable>
+    <DataType>
+      <Basic>Boolean</Basic>
+    </DataType>
+  </Property>
+  <Property>
+    <Identifier>HandlerIsOccupied</Identifier>
+    <DisplayName>Handler Is Occupied</DisplayName>
+    <Description>True if the handler is occupied</Description>
+    <Observable>No</Observable>
+    <DataType>
+      <Basic>Boolean</Basic>
+    </DataType>
+  </Property>
+  <DefinedExecutionError>
+    <Identifier>InvalidSlotNumber</Identifier>
+    <DisplayName>Invalid Slot Number</DisplayName>
+    <Description>The specified slot does not exist</Description>
+  </DefinedExecutionError>
+  <DefinedExecutionError>
+    <Identifier>HanderOccupied</Identifier>
+    <DisplayName>Handler Occupied</DisplayName>
+    <Description>The plate handler is already occupied</Description>
+  </DefinedExecutionError>
+  <DefinedExecutionError>
+    <Identifier>HandlerNotOccupied</Identifier>
+    <DisplayName>Handler Not Occupied</DisplayName>
+    <Description>The plate handler does not carry a plate</Description>
+  </DefinedExecutionError>
+  <DefinedExecutionError>
+    <Identifier>TransferStationEmpty</Identifier>
+    <DisplayName>Transfer Station Empty</DisplayName>
+    <Description>The transfer station is empty</Description>
+  </DefinedExecutionError>
+  <DefinedExecutionError>
+    <Identifier>TransferStationOccupied</Identifier>
+    <DisplayName>Transfer Station Occupied</DisplayName>
+    <Description>The transfer station is already occupied</Description>
+  </DefinedExecutionError>
+  <DefinedExecutionError>
+    <Identifier>HandlerOccupied</Identifier>
+    <DisplayName>Handler Occupied</DisplayName>
+    <Description>The handler is already occupied</Description>
+  </DefinedExecutionError>
+  <DefinedExecutionError>
+    <Identifier>SlotEmpty</Identifier>
+    <DisplayName>Slot Empty</DisplayName>
+    <Description>The specified slot is empty</Description>
+  </DefinedExecutionError>
+  <DefinedExecutionError>
+    <Identifier>SlotOccupied</Identifier>
+    <DisplayName>Slot Occupied</DisplayName>
+    <Description>The is in its slot</Description>
+  </DefinedExecutionError>
+</Feature>
