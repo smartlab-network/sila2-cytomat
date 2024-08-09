@@ -12,7 +12,8 @@ pip install open-cytomat
 
 To test communication install Serial Monitor like Termite
 Settings:
-Port COMnn
+
+Port COM$$
 Baud Rate: 9600
 Data Bits: 8
 Stop Bits: 1
