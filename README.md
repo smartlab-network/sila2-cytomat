@@ -1,5 +1,12 @@
 # sila2-cytomat
 
+## Requirements
+
+Based on open-cytomat
+
+pip install open-cytomat
+
+
 ## Debugging
 ### RS232 Communication
 
