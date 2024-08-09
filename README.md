@@ -13,13 +13,14 @@ pip install open-cytomat
 To test communication install Serial Monitor like Termite
 Settings:
 
-Port COM$$<br>
-Baud Rate: 9600
-Data Bits: 8
-Stop Bits: 1
-Parity : none
-Flow Control: None
-
+<table>
+  <tr>Port COM$$<br>
+  <tr>Baud Rate: 9600<br>
+Data Bits: 8<br>
+Stop Bits: 1<br>
+Parity : none<br>
+Flow Control: None<br>
+</table>
 Transmitted Text: Append CR
 
 Then test by sending ch:bs to get current status
