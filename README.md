@@ -14,8 +14,8 @@ To test communication install Serial Monitor like Termite
 Settings:
 
 <table>
-  <tr>Port COM$$<br>
-  <tr>Baud Rate: 9600<br>
+  <tr>Port COM$$</tr>
+  <tr>Baud Rate: 9600</tr>
 Data Bits: 8<br>
 Stop Bits: 1<br>
 Parity : none<br>
