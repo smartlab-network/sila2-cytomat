@@ -16,12 +16,10 @@ Settings:
 |  Port      | COM$$ |
 |------------|-------|
 |  Baud Rate | 9600  |
-
-Data Bits: 8<br>
-Stop Bits: 1<br>
-Parity : none<br>
-Flow Control: None<br>
-</table>
-Transmitted Text: Append CR
+|Data Bits   | 8     |
+|Stop Bits   |  1    |
+|Parity      | none  |
+|Flow Control| None  |
+|Transmitted Text| Append CR |
 
 Then test by sending ch:bs to get current status
